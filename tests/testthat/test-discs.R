@@ -144,6 +144,11 @@ test_that("watermark turns dark on light images only", {
   expect_equal(codeart:::discs_watermark(wm, dark)$colour, "#FFFFFF")
   expect_equal(codeart:::discs_watermark(watermark_params(colour = "#FF0000"), light)$colour, "#FF0000")
   expect_equal(codeart:::discs_watermark(watermark_params(position = "top-left"), light)$colour, "#1E1E1E")
+  mid <- array(0.6, c(40, 60, 3))                     # mid-tone (e.g. mustard/coral): dark reads better
+  expect_equal(codeart:::discs_watermark(wm, mid)$colour, "#1E1E1E")
+  deep <- array(0.3, c(40, 60, 3))                    # deep tones keep white text
+  expect_equal(codeart:::discs_watermark(wm, deep)$colour, "#FFFFFF")
+  expect_true(codeart:::discs_watermark(watermark_params(enabled = FALSE), light)$colour == "#FFFFFF")
 })
 
 # ---- rendering ------------------------------------------------------------------

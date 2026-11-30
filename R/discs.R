@@ -257,13 +257,17 @@ discs_layout <- function(P, w, h, n_t) {
        n_discs = n_discs)
 }
 
-# dark watermark text on light images, unless the user picked a colour
-discs_watermark <- function(wm, img) {
+# dark watermark text where it reads better than white (higher contrast
+# against the corner it sits on), unless the user picked a colour
+discs_watermark <- function(wm, img, dark = "#1E1E1E") {
   if (!isTRUE(wm$enabled) || !identical(toupper(wm$colour), "#FFFFFF")) return(wm)
   h <- dim(img)[1]; w <- dim(img)[2]
   rr <- if (grepl("top", wm$position)) seq_len(ceiling(h*0.12)) else seq.int(max(1, floor(h*0.88)), h)
   cc <- if (grepl("right", wm$position)) seq.int(max(1, floor(w*0.6)), w) else seq_len(ceiling(w*0.4))
-  lum <- mean(0.2126*img[rr, cc, 1] + 0.7152*img[rr, cc, 2] + 0.0722*img[rr, cc, 3])
-  if (lum > 0.6) wm$colour <- "#1E1E1E"
+  rel <- function(r, g, b) 0.2126*to_linear(r) + 0.7152*to_linear(g) + 0.0722*to_linear(b)
+  Y  <- mean(rel(img[rr, cc, 1], img[rr, cc, 2], img[rr, cc, 3]))      # relative luminance
+  dk <- farver::decode_colour(dark)/255
+  Yd <- rel(dk[1], dk[2], dk[3])
+  if ((Y + 0.05)/(Yd + 0.05) > 1.05/(Y + 0.05)) wm$colour <- dark       # WCAG contrast ratios
   wm
 }
