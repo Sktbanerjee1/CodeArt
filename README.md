@@ -17,7 +17,7 @@ so you can explore freely and come back to a favourite later.
 
 ## Contents
 
-1. [The five styles](#the-five-styles)
+1. [The styles](#the-styles)
 2. [Getting started (first-time setup)](#getting-started)
 3. [Your first artwork](#your-first-artwork)
 4. [How a recipe works](#how-a-recipe-works)
@@ -35,7 +35,7 @@ so you can explore freely and come back to a favourite later.
 
 ---
 
-## The five styles
+## The styles
 
 | | Style | What it looks like | Made with |
 |---|---|---|---|
@@ -44,6 +44,7 @@ so you can explore freely and come back to a favourite later.
 | <img src="man/figures/hero_shards.jpg" width="220"/> | **Crystal shards** | Layers of flat polygonal shards, from large to tiny, clustering into light and dark areas | `render_shards()` |
 | <img src="man/figures/hero_cubes.jpg" width="220"/> | **Iso cubes** | A wall of glossy rounded blocks under a spotlight, with soft highlights on their edges | `render_cubes()` |
 | <img src="man/figures/hero_wires.jpg" width="220"/> | **Wire flow** | Hundreds of fine glossy wires flowing like combed hair over smooth hills, under a dark sky | `render_wires()` |
+| <img src="man/figures/hero_discs.jpg" width="220"/> | **Split discs** | Raised paper discs on a grid, each cut in two and coloured like cut-paper craft, with soft shadows | `render_discs()` |
 
 ---
 
@@ -113,13 +114,14 @@ RStudio open the **Files** tab. To keep things tidy, send all images to a folder
 render_silk(silk_params(out_dir = "my-art"))
 ```
 
-Try the other four styles the same way:
+Try the other styles the same way:
 
 ```r
 render_pinfield()
 render_shards()
 render_cubes()
 render_wires()
+render_discs()
 ```
 
 ---
@@ -142,6 +144,7 @@ Each style has its own pair:
 | Crystal shards | `shards_params()` | `render_shards()` |
 | Iso cubes | `cubes_params()` | `render_cubes()` |
 | Wire flow | `wires_params()` | `render_wires()` |
+| Split discs | `discs_params()` | `render_discs()` |
 
 You only write the settings you want to **change**; everything else keeps its default.
 Separate several changes with commas:
@@ -172,16 +175,18 @@ str(silk_params())     # a quick list
 ## Colours and palettes
 
 Every style comes with ready-made colour schemes. **Pin-field** and **Silk flow** use named
-palettes. **Crystal shards**, **Iso cubes** and **Wire flow** have two colour modes:
+palettes. **Crystal shards**, **Iso cubes**, **Wire flow** and **Split discs** have two colour modes:
 
 | Mode | What you get | How to choose |
 |---|---|---|
 | **Mono** | Shades of a single colour, from deep shadow to light | `palette_mode = "mono", mono = "cobalt"`, or **any colour as a hex code**, e.g. `mono = "#E0457B"` |
 | **Multi** | A hand-picked set of several colours | `palette_mode = "multi", multi = "tropical"` |
 
-Mono presets (shards, cubes, wires): `steel_teal` · `teal` · `emerald` · `cobalt` · `violet` · `crimson` · `amber` · `rose` · `slate` · `silver`
+Mono presets (shards, cubes, wires, discs): `steel_teal` · `teal` · `emerald` · `cobalt` · `violet` · `crimson` · `amber` · `rose` · `slate` · `silver`
 
-Multi palettes (shards, cubes, wires): `jade_night` · `tropical` · `sunset` · `ocean` · `forest` · `ember` · `berry` · `desert` · `neon` · `slate_accent`
+Multi palettes (shards, cubes, wires, discs): `jade_night` · `tropical` · `sunset` · `ocean` · `forest` · `ember` · `berry` · `desert` · `neon` · `slate_accent` · `sorbet` · `bauhaus` · `pastel`
+
+The last three are light, paper-like palettes made for Split discs; they work in the other styles too.
 
 ### Pin-field
 
@@ -246,10 +251,25 @@ render_wires(wires_params(palette_mode = "mono", mono = "amber"))
 render_wires(wires_params(palette_mode = "multi", multi = "neon"))
 ```
 
+### Split discs
+
+<img src="man/figures/palettes_discs.jpg" width="100%" alt="Split discs colour variations"/>
+
+Top row: mono `crimson`, `teal`, `cobalt`. Bottom row: multi `sorbet`, `bauhaus`, `pastel`.
+
+Colours: any mono preset or hex code, or any multi palette (lists above). In mono mode the
+shades come with a paper white (`mono_white`); set `mono_white = NA` for shades only. Multi
+palettes use all of their colours unless you set `n_tones`.
+
+```r
+render_discs(discs_params(palette_mode = "mono", mono = "teal"))
+render_discs(discs_params(palette_mode = "multi", multi = "bauhaus"))
+```
+
 ### Number of tones
 
-For shards, cubes and wires, `n_tones` sets how many colour steps are used: fewer gives a bold,
-poster-like look; more gives smoother shading.
+For shards, cubes, wires and discs, `n_tones` sets how many colour steps are used: fewer gives a
+bold, poster-like look; more gives smoother shading.
 
 ```r
 render_shards(shards_params(mono = "violet", n_tones = 4))
@@ -294,12 +314,12 @@ render_cubes(cubes_params(aspect = "4:5", W = 3.6))
 ```
 
 Each style has its own default shape: Pin-field 16:9, Silk flow 16:10, Crystal shards 9:16
-(portrait), Iso cubes and Wire flow 3:2. All defaults are 300 dpi.
+(portrait), Iso cubes, Wire flow and Split discs 3:2. All defaults are 300 dpi.
 
-The composition adapts to the shape: portrait formats get more rows of pins, cubes, shards or
-wires rather than a stretched picture.
+The composition adapts to the shape: portrait formats get more rows of pins, cubes, shards,
+wires or discs rather than a stretched picture.
 
-**Sharper silk and cubes.** These two styles are painted on an internal canvas and then
+**Sharper silk, cubes and discs.** These styles are painted on an internal canvas and then
 enlarged smoothly. For the crispest large prints, raise `compute_px` (default `2000`) toward the
 final pixel width, for example `compute_px = 4800`. It takes longer and needs more memory.
 
@@ -359,7 +379,7 @@ render_silk(silk_params(
 | `position` | `"bottom-right"`, `"bottom-left"`, `"top-right"`, `"top-left"` |
 | `size` | Text size as a share of the image height (`0.02` = 2%) |
 | `alpha` | Opacity, from `0` (invisible) to `1` (solid) |
-| `colour` | Text colour, e.g. `"#FFFFFF"` |
+| `colour` | Text colour, e.g. `"#FFFFFF"`. Split discs switches to dark text on light images automatically unless you set a colour. |
 
 ---
 
@@ -489,17 +509,34 @@ Each table lists the settings that change the look the most. Try one change at a
 
 > More wires and longer wires take longer to draw. For drafts use `n_wires = 400`.
 
+### Split discs: `discs_params()`
+
+| Setting | What it changes | Default | Try |
+|---|---|---|---|
+| `palette_mode`, `mono`, `multi` | Colours (see above) | multi `"sorbet"` | multi `"bauhaus"`, mono `"teal"` |
+| `n_tones` | Number of colours; `NULL` uses every colour of the palette | `NULL` | `3`, `6` |
+| `rows` | Number of discs across the image height (more = smaller discs) | `7` | `4` (bold), `12` (busy) |
+| `gap` | Space between discs (0 = touching) | `0.02` | `0`, `0.15` |
+| `split_angles` | Directions the discs are cut along (degrees) | `c(45, 135)` | `c(0, 90)`, `c(0, 45, 90, 135)` |
+| `angle` | Turn the whole grid (degrees) | `0` | `45`, `15` |
+| `p_whole` | Chance a disc is one colour instead of two | `0.3` | `0` (always split), `1` (never) |
+| `tone_random` | 0 = colours cluster into areas, 1 = random per piece | `0.75` | `0.2`, `1` |
+| `thickness`, `half_lift` | How raised the paper is, and the extra height of one half | `0.08`, `0.4` | `0.04` (flat), `0.15` (deep) |
+| `shadow_strength`, `light` | Shadow darkness and light direction `c(x, y, z)` | `0.45`, `c(-0.55, 0.6, 0.6)` | `0.7`, `c(0.6, 0.6, 0.6)` (light from the right) |
+| `paper` | Paper texture | `0.03` | `0` (smooth), `0.06` |
+
 ---
 
 ## Tips for print and social media
 
 - **Print at 300 dpi.** Set `W` to the printed width in inches (A4 = 8.27, A3 = 11.69,
   12×18 in poster = 12) and the `aspect` to match the paper.
-- **Silk and cubes for large prints:** raise `compute_px` (e.g. `4000`–`4800`) for crisper edges.
+- **Silk, cubes and discs for large prints:** raise `compute_px` (e.g. `4000`–`4800`) for crisper edges.
 - **Pin-field for large prints:** raise `nx` (e.g. `400`) for finer pins; renders take longer.
 - **Social media:** use the ready-made sizes above; upload the PNG as-is.
 - **Dark backgrounds** look best on screens; for paper, try lighter palettes (`orchid`,
-  `rose_gold`, `desert`, mono `slate`), or raise `spot_floor` for cubes.
+  `rose_gold`, `desert`, mono `slate`), raise `spot_floor` for cubes, or use Split discs with
+  `sorbet` or `pastel`.
 - **Keep your recipes.** Save the settings of every image you like in a script; the same
   settings and seed recreate the same picture.
 
@@ -513,11 +550,12 @@ Each table lists the settings that change the look the most. Try one change at a
 | `unknown parameter(s): ...` | A setting name is misspelled; the message lists the valid names. |
 | `palette must be one of: ...` | The palette name is not in the list; check spelling (`rose_gold`, not `rose gold`). |
 | `aspect must look like "16:9"` | Write the shape with a colon and quotes: `aspect = "4:5"`. |
-| `cannot allocate vector of size ...` | Not enough memory: lower `compute_px` (silk, cubes) or `nx`/`ny` (pin-field). |
+| `cannot allocate vector of size ...` | Not enough memory: lower `compute_px` (silk, cubes, discs) or `nx`/`ny` (pin-field). |
 | It takes very long | Use draft settings (`W = 6, dpi = 100`, lower `compute_px`) while exploring. |
 | I can't find the image | It is in `getwd()`, or in the folder you set with `out_dir`. |
 | The watermark text is wrong, or still shows after `set_watermark(FALSE)` | `set_watermark()` only affects recipes made after it. Call it first, then create the settings (e.g. `silk_params()`), then render. |
 | Holes or gaps in cubes | Add `search = 2` to `cubes_params()`. |
+| `render_discs(): ... must be ...` | A Split discs setting is out of range; the message says which one and what is allowed. |
 | Wire flow shows a lot of empty sky | Raise `zoom` or `row_gap`, or try another `pan` or `seed`; taller formats (4:5, 9:16) fill with terrain automatically. |
 
 ---
@@ -554,6 +592,7 @@ R/
   shards.R            shards_params(), render_shards()
   cubes.R             cubes_params(), render_cubes()
   wires.R             wires_params(), render_wires()
+  discs.R             discs_params(), render_discs()
   variants.R          render_variants()
 man/figures/          README images and demo GIF (built from tools/readme_figures.R renders)
 tools/                readme_figures.R: renders every README image (not part of the package build)
@@ -573,7 +612,8 @@ devtools::install()    # install locally
 **Adding a style:** write `<style>_params()` (style defaults combined with `common_defaults()`
 via `merge_params()`) and `render_<style>()`, which calls `output_path()`, draws on
 `open_canvas()`, then `draw_watermark()` and `report()`, and returns the file path invisibly.
-Add a test in `tests/testthat/test-render.R` and a section to this README.
+Add tests (a tiny render in `tests/testthat/test-render.R`, or a file of its own such as
+`test-discs.R`) and a section to this README.
 
 Dependencies: [ambient](https://cran.r-project.org/package=ambient) (noise),
 [deldir](https://cran.r-project.org/package=deldir) (Voronoi tiles),

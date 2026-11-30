@@ -6,7 +6,7 @@
 \alias{codeart-package}
 \title{codeart: generative data art in R}
 \description{
-Five rendering styles, each with a parameter constructor and a renderer:
+Six rendering styles, each with a parameter constructor and a renderer:
 }
 \details{
 \tabular{lll}{
@@ -16,6 +16,7 @@ Five rendering styles, each with a parameter constructor and a renderer:
    Voronoi crystal shards \tab \code{\link[=shards_params]{shards_params()}} \tab \code{\link[=render_shards]{render_shards()}} \cr
    Glossy rounded cube wall \tab \code{\link[=cubes_params]{cubes_params()}} \tab \code{\link[=render_cubes]{render_cubes()}} \cr
    Flowing wires over a mound \tab \code{\link[=wires_params]{wires_params()}} \tab \code{\link[=render_wires]{render_wires()}} \cr
+   Split paper discs \tab \code{\link[=discs_params]{discs_params()}} \tab \code{\link[=render_discs]{render_discs()}} \cr
 }
 
 

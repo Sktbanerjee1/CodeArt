@@ -1,3 +1,16 @@
+# codeart (development version)
+
+## New style
+
+* `render_discs()` / `discs_params()`: raised paper discs on a grid, each cut in two along a
+  diagonal (or any `split_angles`) with soft cast shadows, contact shadows and paper texture.
+  Mono mode adds a paper white to the shades; multi palettes use all their colours by default.
+  On light images the watermark switches to dark text automatically.
+
+## Palettes
+
+* Three light multi palettes: `sorbet`, `bauhaus` and `pastel` (usable in every mono/multi style).
+
 # codeart 0.1.0
 
 First public release.

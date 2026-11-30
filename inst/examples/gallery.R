@@ -11,6 +11,7 @@ render_silk(silk_params(out_dir = out))
 render_shards(shards_params(out_dir = out))
 render_cubes(cubes_params(out_dir = out))
 render_wires(wires_params(out_dir = out))
+render_discs(discs_params(out_dir = out))
 #render_cubes(cubes_params(out_dir = out), clean = TRUE)
 
 # ---- every palette of a style ----
@@ -22,6 +23,8 @@ render_wires(wires_params(out_dir = out))
 #render_variants(render_cubes,    cubes_params(out_dir = out, palette_mode = "multi"), multi = names(MULTI_PALETTES), clean = TRUE)
 #render_variants(render_wires,    wires_params(out_dir = out),    mono = c("silver", "steel_teal", "amber", "rose"))
 #render_variants(render_wires,    wires_params(out_dir = out, palette_mode = "multi"), multi = names(MULTI_PALETTES))
+#render_variants(render_discs,    discs_params(out_dir = out),    multi = c("sorbet", "bauhaus", "pastel"))
+#render_variants(render_discs,    discs_params(out_dir = out, palette_mode = "mono"), mono = c("crimson", "teal", "cobalt"))
 
 # ---- other aspect ratios ----
 #render_pinfield(pinfield_params(out_dir = out, aspect = "4:5", W = 10))
@@ -29,6 +32,7 @@ render_wires(wires_params(out_dir = out))
 #render_shards(shards_params(out_dir = out, aspect = "16:9", W = 16))
 #render_cubes(cubes_params(out_dir = out, aspect = "9:16", W = 9))
 #render_wires(wires_params(out_dir = out, aspect = "4:5", W = 10))
+#render_discs(discs_params(out_dir = out, aspect = "1:1", W = 10, angle = 45))
 
 # ---- composition search: low-res drafts for several seeds ----
 #render_variants(render_silk, silk_params(out_dir = file.path(out, "drafts"), compute_px = 800, dpi = 100),
