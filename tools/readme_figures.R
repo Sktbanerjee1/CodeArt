@@ -70,6 +70,15 @@ mono_multi(render_discs, discs_params, "discs",
            compute_px = 1920)
 }
 
+if (want("liquid")) {
+message("Liquid neon")
+for (pl in names(LIQUID_PALETTES))
+  job(render_liquid, liquid_params, sprintf("liquid_multi-%s.png", pl), multi = pl, compute_px = 1920)
+for (m in c("rose", "cobalt"))
+  job(render_liquid, liquid_params, sprintf("liquid_mono-%s.png", m),
+      palette_mode = "mono", mono = m, compute_px = 1920)
+}
+
 if (want("blocks")) {
 message("Floating blocks")
 mono_multi(render_blocks, blocks_params, "blocks",

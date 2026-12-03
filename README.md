@@ -11,7 +11,7 @@ so you can explore freely and come back to a favourite later.
   <img src="man/figures/codeart_demo.gif" width="100%" alt="Typing one line of R per style and the artwork it renders"/>
 </p>
 
-<p align="center"><em>One line of R per artwork: Pin-field, Silk flow, Crystal shards, Iso cubes, Wire flow, Split discs, Floating blocks.</em></p>
+<p align="center"><em>One line of R per artwork: Pin-field, Silk flow, Crystal shards, Iso cubes, Wire flow, Split discs, Floating blocks, Liquid neon.</em></p>
 
 ---
 
@@ -48,6 +48,7 @@ Click any picture to open it at full size (1920 × 1080).
 | <img src="man/figures/hero_wires.jpg" width="220"/> | **Wire flow** | Hundreds of fine glossy wires flowing like combed hair over smooth hills, under a dark sky | `render_wires()` |
 | <img src="man/figures/hero_discs.jpg" width="220"/> | **Split discs** | Raised paper discs on a grid, each cut in two and coloured like cut-paper craft, with soft shadows | `render_discs()` |
 | <img src="man/figures/hero_blocks.jpg" width="220"/> | **Floating blocks** | A swarm of matte blocks hanging in space, seen from below, lit from above, casting soft shadows on each other | `render_blocks()` |
+| <img src="man/figures/hero_liquid.jpg" width="220"/> | **Liquid neon** | Swirling neon inks marbled on black: glowing ribbons, black gaps and a wet sheen | `render_liquid()` |
 
 ---
 
@@ -126,6 +127,7 @@ render_cubes()
 render_wires()
 render_discs()
 render_blocks()
+render_liquid()
 ```
 
 ---
@@ -150,6 +152,7 @@ Each style has its own pair:
 | Wire flow | `wires_params()` | `render_wires()` |
 | Split discs | `discs_params()` | `render_discs()` |
 | Floating blocks | `blocks_params()` | `render_blocks()` |
+| Liquid neon | `liquid_params()` | `render_liquid()` |
 
 You only write the settings you want to **change**; everything else keeps its default.
 Separate several changes with commas:
@@ -180,8 +183,8 @@ str(silk_params())     # a quick list
 ## Colours and palettes
 
 Every style comes with ready-made colour schemes. **Pin-field** and **Silk flow** use named
-palettes. **Crystal shards**, **Iso cubes**, **Wire flow**, **Split discs** and **Floating blocks** have two
-colour modes:
+palettes. **Crystal shards**, **Iso cubes**, **Wire flow**, **Split discs**, **Floating blocks** and
+**Liquid neon** have two colour modes (Liquid neon also has its own looping neon palettes):
 
 | Mode | What you get | How to choose |
 |---|---|---|
@@ -288,6 +291,21 @@ render_blocks(blocks_params(palette_mode = "mono", mono = "cobalt"))
 render_blocks(blocks_params(palette_mode = "multi", multi = "ocean"))
 ```
 
+### Liquid neon
+
+<img src="man/figures/palettes_liquid.jpg" width="100%" alt="Liquid neon colour variations"/>
+
+The eight looping neon palettes, then mono `rose` and `cobalt`.
+
+Palettes: `psychedelic` · `vapor` · `lava` · `toxic` · `oil_slick` · `candy` · `ice` · `dusk`. Any
+multi palette from the shared list works too (it is mirrored so it loops). In mono mode the
+shades run dark → light → dark.
+
+```r
+render_liquid(liquid_params(multi = "vapor"))
+render_liquid(liquid_params(palette_mode = "mono", mono = "cobalt"))
+```
+
 ### Number of tones
 
 For shards, cubes, wires, discs and blocks, `n_tones` sets how many colour steps are used: fewer gives a
@@ -336,13 +354,13 @@ render_cubes(cubes_params(aspect = "4:5", W = 3.6))
 ```
 
 Each style has its own default shape: Pin-field 16:9, Silk flow 16:10, Crystal shards 9:16
-(portrait), Iso cubes, Wire flow and Split discs 3:2, Floating blocks 3:4 (portrait). All defaults
-are 300 dpi.
+(portrait), Iso cubes, Wire flow and Split discs 3:2, Floating blocks 3:4 (portrait), Liquid neon 4:3. All
+defaults are 300 dpi.
 
 The composition adapts to the shape: portrait formats get more rows of pins, cubes, shards,
 wires, discs or blocks rather than a stretched picture.
 
-**Sharper silk, cubes, discs and blocks.** These styles are painted on an internal canvas and then
+**Sharper silk, cubes, discs, blocks and liquid.** These styles are painted on an internal canvas and then
 enlarged smoothly. For the crispest large prints, raise `compute_px` (default `2000`) toward the
 final pixel width, for example `compute_px = 4800`. It takes longer and needs more memory.
 
@@ -570,6 +588,21 @@ Each table lists the settings that change the look the most. Try one change at a
 > Blocks take longer than most styles (a ray pass, a shadow pass and light blurs). For drafts
 > use `compute_px = 900, smap_px = 900`.
 
+### Liquid neon: `liquid_params()`
+
+| Setting | What it changes | Default | Try |
+|---|---|---|---|
+| `palette_mode`, `mono`, `multi` | Colours (see above) | multi `"psychedelic"` | `"vapor"`, `"lava"`, mono `"cobalt"` |
+| `black` | Share of the image that is black with thin neon lines | `0.6` | `0.3` (full colour), `0.85` (mostly dark) |
+| `scale` | Size of the shapes: higher = smaller and busier | `1.0` | `0.6` (big pools), `1.8` |
+| `warp` | How strongly the liquid swirls into itself | `2.4` | `1` (gentle), `4` (wild) |
+| `octaves` | Fine detail in the shapes (whole number) | `3` | `2` (smooth), `5` (intricate) |
+| `stretch` | Below 1 drags the flow sideways, above 1 upward | `0.8` | `0.5`, `1.5` |
+| `bands`, `band_shift` | Number of colour ribbons and colour jump between them | `3`, `0.3` | `6`, `0.1` (smooth) |
+| `hue_cycles` | How many times the palette repeats across the image | `1` | `2`, `3` |
+| `fill_edge`, `line_edge` | Ribbon width in coloured and in dark areas (0 = wide, 1 = hairline) | `0.3`, `0.9` | `0.1`, `0.95` |
+| `gloss`, `glow` | Wet sheen and neon glow | `0.25`, `0.2` | `0` (flat), `0.5` |
+
 ---
 
 ## Tips for print and social media
@@ -595,12 +628,12 @@ Each table lists the settings that change the look the most. Try one change at a
 | `unknown parameter(s): ...` | A setting name is misspelled; the message lists the valid names. |
 | `palette must be one of: ...` | The palette name is not in the list; check spelling (`rose_gold`, not `rose gold`). |
 | `aspect must look like "16:9"` | Write the shape with a colon and quotes: `aspect = "4:5"`. |
-| `cannot allocate vector of size ...` | Not enough memory: lower `compute_px` (silk, cubes, discs, blocks) or `nx`/`ny` (pin-field). |
+| `cannot allocate vector of size ...` | Not enough memory: lower `compute_px` (silk, cubes, discs, blocks, liquid) or `nx`/`ny` (pin-field). |
 | It takes very long | Use draft settings (`W = 6, dpi = 100`, lower `compute_px`) while exploring. |
 | I can't find the image | It is in `getwd()`, or in the folder you set with `out_dir`. |
 | The watermark text is wrong, or still shows after `set_watermark(FALSE)` | `set_watermark()` only affects recipes made after it. Call it first, then create the settings (e.g. `silk_params()`), then render. |
 | Holes or gaps in cubes | Add `search = 2` to `cubes_params()`. |
-| `render_discs(): ... must be ...` or `render_blocks(): ...` | A setting is out of range; the message says which one and what is allowed. |
+| `render_discs(): ... must be ...`, `render_blocks(): ...` or `render_liquid(): ...` | A setting is out of range; the message says which one and what is allowed. |
 | Floating blocks look empty or very dark | Raise `density`, lower `spacing` or `fog`, or move the light pool with `spot_x`, `spot_y`. |
 | Wire flow shows a lot of empty sky | Raise `zoom` or `row_gap`, or try another `pan` or `seed`; taller formats (4:5, 9:16) fill with terrain automatically. |
 
@@ -640,6 +673,7 @@ R/
   wires.R             wires_params(), render_wires()
   discs.R             discs_params(), render_discs()
   blocks.R            blocks_params(), render_blocks()
+  liquid.R            liquid_params(), render_liquid(), LIQUID_PALETTES
   variants.R          render_variants()
 man/figures/          README images (1920 x 1080) and demo GIF, built from tools/readme_figures.R renders;
                       not included in the package build

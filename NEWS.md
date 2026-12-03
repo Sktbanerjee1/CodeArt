@@ -13,10 +13,17 @@
   bleeding, occlusion, a glossy studio reflection with Fresnel falloff and a film-like tone
   curve. Default shape 3:4.
 
+* `render_liquid()` / `liquid_params()`: swirling neon inks marbled on black. Two levels of
+  domain warping, colour ribbons with black between them (`black` sets the exact share of
+  dark, thin-line areas), an equalised colour field so every palette colour is used, a wet
+  sheen and a neon glow. Default shape 4:3.
+
 ## Palettes
 
 * Three light multi palettes: `sorbet`, `bauhaus` and `pastel` (usable in every mono/multi style).
 * `cherry_frost`: reds, pinks and steel blues, made for Floating blocks.
+* `LIQUID_PALETTES`: 8 looping neon palettes for Liquid neon (`psychedelic`, `vapor`, `lava`,
+  `toxic`, `oil_slick`, `candy`, `ice`, `dusk`); `list_palettes()` now lists them.
 
 ## Internals
 

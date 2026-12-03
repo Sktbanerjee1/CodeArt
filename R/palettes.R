@@ -142,6 +142,7 @@ tone_id <- function(P) {
 list_palettes <- function() {
   list(pinfield = names(PINFIELD_PALETTES),
        silk     = names(SILK_PALETTES),
+       liquid   = names(LIQUID_PALETTES),
        mono     = names(MONO_COLOURS),
        multi    = names(MULTI_PALETTES))
 }
