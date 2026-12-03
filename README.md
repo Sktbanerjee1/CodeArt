@@ -11,7 +11,7 @@ so you can explore freely and come back to a favourite later.
   <img src="man/figures/codeart_demo.gif" width="100%" alt="Typing one line of R per style and the artwork it renders"/>
 </p>
 
-<p align="center"><em>One line of R per artwork: Pin-field, Silk flow, Crystal shards, Iso cubes, Wire flow, Split discs, Floating blocks, Liquid neon.</em></p>
+<p align="center"><em>One line of R per artwork: Liquid neon (lava), Floating blocks (cherry_frost), Pin-field (ember), Silk flow (neon), Crystal shards (berry), Iso cubes (sunset), Wire flow (sunset), Split discs (mono crimson).</em></p>
 
 ---
 
