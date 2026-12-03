@@ -12,6 +12,7 @@ render_shards(shards_params(out_dir = out))
 render_cubes(cubes_params(out_dir = out))
 render_wires(wires_params(out_dir = out))
 render_discs(discs_params(out_dir = out))
+render_blocks(blocks_params(out_dir = out))
 #render_cubes(cubes_params(out_dir = out), clean = TRUE)
 
 # ---- every palette of a style ----
@@ -33,6 +34,7 @@ render_discs(discs_params(out_dir = out))
 #render_cubes(cubes_params(out_dir = out, aspect = "9:16", W = 9))
 #render_wires(wires_params(out_dir = out, aspect = "4:5", W = 10))
 #render_discs(discs_params(out_dir = out, aspect = "1:1", W = 10, angle = 45))
+#render_blocks(blocks_params(out_dir = out, aspect = "16:9", W = 16, fov = 40, near = 9))
 
 # ---- composition search: low-res drafts for several seeds ----
 #render_variants(render_silk, silk_params(out_dir = file.path(out, "drafts"), compute_px = 800, dpi = 100),

@@ -6,7 +6,7 @@
 \alias{codeart-package}
 \title{codeart: generative data art in R}
 \description{
-Six rendering styles, each with a parameter constructor and a renderer:
+Seven rendering styles, each with a parameter constructor and a renderer:
 }
 \details{
 \tabular{lll}{
@@ -17,6 +17,7 @@ Six rendering styles, each with a parameter constructor and a renderer:
    Glossy rounded cube wall \tab \code{\link[=cubes_params]{cubes_params()}} \tab \code{\link[=render_cubes]{render_cubes()}} \cr
    Flowing wires over a mound \tab \code{\link[=wires_params]{wires_params()}} \tab \code{\link[=render_wires]{render_wires()}} \cr
    Split paper discs \tab \code{\link[=discs_params]{discs_params()}} \tab \code{\link[=render_discs]{render_discs()}} \cr
+   Floating blocks seen from below \tab \code{\link[=blocks_params]{blocks_params()}} \tab \code{\link[=render_blocks]{render_blocks()}} \cr
 }
 
 

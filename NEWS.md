@@ -7,9 +7,20 @@
   Mono mode adds a paper white to the shades; multi palettes use all their colours by default.
   On light images the watermark switches to dark text automatically.
 
+* `render_blocks()` / `blocks_params()`: a swarm of matte blocks floating on a loose 3D grid,
+  seen from below through a perspective camera. Per-pixel ray casting; shadows from a shadow map
+  whose penumbra grows with distance to the occluder (`light_size`); bounce light with colour
+  bleeding, occlusion, a glossy studio reflection with Fresnel falloff and a film-like tone
+  curve. Default shape 3:4.
+
 ## Palettes
 
 * Three light multi palettes: `sorbet`, `bauhaus` and `pastel` (usable in every mono/multi style).
+* `cherry_frost`: reds, pinks and steel blues, made for Floating blocks.
+
+## Internals
+
+* `adapt_watermark()` picks white or dark watermark text by contrast; used by discs and blocks.
 
 # codeart 0.1.0
 

@@ -1,15 +1,15 @@
 Package: codeart
 Type: Package
-Title: Generative Art from Noise Fields, Ribbons, Shards, Cubes, Wires and Discs
+Title: Generative Art from Noise, Ribbons, Shards, Cubes, Wires, Discs and Blocks
 Version: 0.1.0.9000
 Authors@R:
     person("Saikat", "Bandyopadhyay",
            email = "saikat.bandyopadhyay.dsx@gmail.com",
            role = c("aut", "cre"))
-Description: Renders high-resolution generative artworks in six styles:
+Description: Renders high-resolution generative artworks in seven styles:
     an extruded pin-field terrain, layered silk ribbons, Voronoi crystal
     shards, a wall of glossy rounded cubes, flowing wires draped over
-    hills and split paper discs. Every style has a parameter constructor
+    hills, split paper discs and floating blocks. Every style has a parameter constructor
     with plain-language settings, palette presets (shades of one colour or
     multi-colour palettes), a configurable aspect ratio, batch rendering and
     an optional watermark.
