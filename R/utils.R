@@ -21,6 +21,9 @@ moving_mean <- function(z, r) {
 }
 box_blur <- function(M, r) t(apply(apply(M, 2, moving_mean, r = r), 1, moving_mean, r = r))
 
+# box-blur radius in pixels, at least 1 and short enough for the raster
+blur_radius <- function(r, h, w) max(1L, min(as.integer(round(r)), (min(h, w) - 1L) %/% 2L))
+
 # sRGB <-> linear light, values in [0, 1]
 to_linear <- function(c) ifelse(c <= 0.04045, c/12.92, ((c + 0.055)/1.055)^2.4)
 to_srgb   <- function(c) { c <- pmax(c, 0); ifelse(c <= 0.0031308, 12.92*c, 1.055*c^(1/2.4) - 0.055) }

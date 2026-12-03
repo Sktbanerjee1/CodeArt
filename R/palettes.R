@@ -4,9 +4,13 @@
 #'   `ramp` (cool edge -> warm core) and `fixed` (`bg`, `valley`, `tip`).
 #' * `SILK_PALETTES`: ramps for [render_silk()], each a list with `bg` and `ramp`.
 #' * `MONO_COLOURS`: base colours for single-colour shades ([tone_palette()],
-#'   used by [render_shards()], [render_cubes()] and [render_wires()]).
+#'   used by [render_shards()], [render_cubes()], [render_wires()],
+#'   [render_discs()] and [render_blocks()]).
 #' * `MULTI_PALETTES`: multi-colour palettes for [render_shards()],
-#'   [render_cubes()] and [render_wires()]; sorted dark -> light automatically.
+#'   [render_cubes()], [render_wires()], [render_discs()] and
+#'   [render_blocks()]; sorted dark -> light automatically. The light palettes
+#'   `sorbet`, `bauhaus` and `pastel` suit [render_discs()] best;
+#'   `cherry_frost` was made for [render_blocks()].
 #'
 #' All ramps step through neighbouring hues only (no muddy complements) and
 #' are interpolated in CIE Lab.
@@ -80,7 +84,11 @@ MULTI_PALETTES <- list(
   berry        = c("#1C0F24", "#3E1A4D", "#7A2E7E", "#C2509A", "#F29BC4"),
   desert       = c("#2A1E1A", "#5A3A2B", "#9C6B48", "#D4A373", "#F1DDBF"),
   neon         = c("#0B0620", "#24107A", "#7A2BE2", "#FF2E97", "#2EF2E0"),
-  slate_accent = c("#111315", "#24282C", "#3A4046", "#5C646C", "#2ED3B0")
+  slate_accent = c("#111315", "#24282C", "#3A4046", "#5C646C", "#2ED3B0"),
+  sorbet       = c("#DE3A50", "#EC7E57", "#EDB95A", "#F3F0EA"),
+  bauhaus      = c("#1F1E1C", "#2B4C9B", "#D9372B", "#F2B632", "#F1ECE2"),
+  pastel       = c("#7FA3CF", "#9FD0B5", "#F4A9A8", "#FBE29F", "#FAF6EF"),
+  cherry_frost = c("#33607A", "#8DC0D3", "#A5122B", "#DC3B50", "#F2A1AC", "#F6E3DF")
 )
 
 #' Flat tone palette: shades of one colour or a multi-colour palette
@@ -134,6 +142,7 @@ tone_id <- function(P) {
 list_palettes <- function() {
   list(pinfield = names(PINFIELD_PALETTES),
        silk     = names(SILK_PALETTES),
+       liquid   = names(LIQUID_PALETTES),
        mono     = names(MONO_COLOURS),
        multi    = names(MULTI_PALETTES))
 }

@@ -1,6 +1,6 @@
 #' codeart: generative data art in R
 #'
-#' Five rendering styles, each with a parameter constructor and a renderer:
+#' Eight rendering styles, each with a parameter constructor and a renderer:
 #'
 #' | Style | Parameters | Renderer |
 #' |---|---|---|
@@ -9,6 +9,9 @@
 #' | Voronoi crystal shards | [shards_params()] | [render_shards()] |
 #' | Glossy rounded cube wall | [cubes_params()] | [render_cubes()] |
 #' | Flowing wires over a mound | [wires_params()] | [render_wires()] |
+#' | Split paper discs | [discs_params()] | [render_discs()] |
+#' | Floating blocks seen from below | [blocks_params()] | [render_blocks()] |
+#' | Liquid neon marbling | [liquid_params()] | [render_liquid()] |
 #'
 #' Shared building blocks: [watermark_params()], [set_watermark()], [tone_palette()],
 #' [list_palettes()], [preview_colours()] and [render_variants()].

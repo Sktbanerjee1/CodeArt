@@ -1,3 +1,45 @@
+# codeart 0.2.0
+
+Three new styles, twelve new palettes and refreshed documentation. The package now has
+eight styles.
+
+## New styles
+
+* `render_discs()` / `discs_params()`: raised paper discs on a grid, each cut in two along a
+  diagonal (or any `split_angles`) with soft cast shadows, contact shadows and paper texture.
+  Mono mode adds a paper white to the shades; multi palettes use all their colours by default.
+  On light images the watermark switches to dark text automatically.
+
+* `render_blocks()` / `blocks_params()`: a swarm of matte blocks floating on a loose 3D grid,
+  seen from below through a perspective camera. Per-pixel ray casting; shadows from a shadow map
+  whose penumbra grows with distance to the occluder (`light_size`); bounce light with colour
+  bleeding, occlusion, a glossy studio reflection with Fresnel falloff and a film-like tone
+  curve. Default shape 3:4.
+
+* `render_liquid()` / `liquid_params()`: swirling neon inks marbled on black. Two levels of
+  domain warping, colour ribbons with black between them (`black` sets the exact share of
+  dark, thin-line areas), an equalised colour field so every palette colour is used, a wet
+  sheen and a neon glow. Default shape 4:3.
+
+## Palettes
+
+* Three light multi palettes: `sorbet`, `bauhaus` and `pastel` (usable in every mono/multi style).
+* `cherry_frost`: reds, pinks and steel blues, made for Floating blocks.
+* `LIQUID_PALETTES`: 8 looping neon palettes for Liquid neon (`psychedelic`, `vapor`, `lava`,
+  `toxic`, `oil_slick`, `candy`, `ice`, `dusk`); `list_palettes()` now lists them.
+
+## Documentation
+
+* README images are now 1920 x 1080 (click any picture to open it at full size), each style has
+  a palette sheet and a style guide, and the demo GIF shows all eight styles.
+* `tools/readme_figures.R` re-renders every README image; `readme_styles` limits it to some styles.
+
+## Internals
+
+* `adapt_watermark()` picks white or dark watermark text by contrast; used by discs, blocks and
+  liquid.
+* `blur_radius()` moved to the shared helpers; `man/figures` is no longer part of the package build.
+
 # codeart 0.1.0
 
 First public release.

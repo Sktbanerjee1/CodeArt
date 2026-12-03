@@ -6,3 +6,4 @@
 ^Claude outputs$
 ^tools$
 ^inst/legacy$
+^man/figures$
