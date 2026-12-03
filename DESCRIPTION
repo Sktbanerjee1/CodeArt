@@ -1,7 +1,7 @@
 Package: codeart
 Type: Package
 Title: Generative Art from Noise, Ribbons, Shards, Cubes, Wires, Discs, Blocks and Liquid
-Version: 0.1.0.9000
+Version: 0.2.0
 Authors@R:
     person("Saikat", "Bandyopadhyay",
            email = "saikat.bandyopadhyay.dsx@gmail.com",

@@ -1,6 +1,9 @@
-# codeart (development version)
+# codeart 0.2.0
 
-## New style
+Three new styles, twelve new palettes and refreshed documentation. The package now has
+eight styles.
+
+## New styles
 
 * `render_discs()` / `discs_params()`: raised paper discs on a grid, each cut in two along a
   diagonal (or any `split_angles`) with soft cast shadows, contact shadows and paper texture.
@@ -25,9 +28,17 @@
 * `LIQUID_PALETTES`: 8 looping neon palettes for Liquid neon (`psychedelic`, `vapor`, `lava`,
   `toxic`, `oil_slick`, `candy`, `ice`, `dusk`); `list_palettes()` now lists them.
 
+## Documentation
+
+* README images are now 1920 x 1080 (click any picture to open it at full size), each style has
+  a palette sheet and a style guide, and the demo GIF shows all eight styles.
+* `tools/readme_figures.R` re-renders every README image; `readme_styles` limits it to some styles.
+
 ## Internals
 
-* `adapt_watermark()` picks white or dark watermark text by contrast; used by discs and blocks.
+* `adapt_watermark()` picks white or dark watermark text by contrast; used by discs, blocks and
+  liquid.
+* `blur_radius()` moved to the shared helpers; `man/figures` is no longer part of the package build.
 
 # codeart 0.1.0
 
