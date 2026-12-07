@@ -51,3 +51,11 @@ render_liquid(liquid_params(out_dir = out))
 #set_watermark(FALSE)                               # no watermark on anything that follows
 #set_watermark(TRUE, caption = "Your Name")         # your own caption under "CodeArt"
 #render_silk(silk_params(out_dir = out, watermark = watermark_params(position = "top-left", alpha = 0.6)))
+
+# ---- your own colours (every style) ----
+#beach <- custom_palette(c("#0B3954", "#087E8B", "#BFD7EA", "#FF5A5F"), name = "beach")
+#render_cubes(cubes_params(out_dir = out, palette_mode = "multi", multi = beach))
+#render_silk(silk_params(out_dir = out, palette = beach))
+#render_pinfield(pinfield_params(out_dir = out, palette_mode = "mono", mono = "tomato"))
+#register_palette("beach", beach)
+#render_variants(render_discs, discs_params(out_dir = out), multi = c("beach", "sorbet"))

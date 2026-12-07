@@ -16,6 +16,8 @@
 #' Shared building blocks: [watermark_params()], [set_watermark()], [tone_palette()],
 #' [list_palettes()], [preview_colours()] and [render_variants()].
 #'
+#' Every style accepts your own colours: see [custom_palette()].
+#'
 #' Every image carries a small "CodeArt" watermark with the project address
 #' (https://github.com/Sktbanerjee1/CodeArt). Render without it with
 #' `clean = TRUE`, or switch it off for the whole session with

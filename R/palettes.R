@@ -99,8 +99,9 @@ MULTI_PALETTES <- list(
 #' sorts a palette dark -> light and interpolates it in Lab to `n` colours.
 #'
 #' @param mode "mono" or "multi".
-#' @param mono A name from [MONO_COLOURS] or any hex colour.
-#' @param multi A name from [MULTI_PALETTES].
+#' @param mono A name from [MONO_COLOURS], or any colour (hex code or R colour name).
+#' @param multi A name from [MULTI_PALETTES], a palette from [register_palette()],
+#'   or a vector of two or more colours (see [custom_palette()]).
 #' @param n Number of tones.
 #' @param L_range Lightness range (CIE L*) of mono shades, dark -> light.
 #' @param hue_shift Hue shift of the darkest mono shade, in degrees.
@@ -109,12 +110,14 @@ MULTI_PALETTES <- list(
 #' @examples
 #' tone_palette("mono", "cobalt", n = 6)
 #' tone_palette("multi", multi = "tropical", n = 5)
+#' tone_palette("multi", multi = c("#0B3954", "#087E8B", "#FF5A5F"), n = 6)
+#' tone_palette("mono", "tomato", n = 4)
 #' @export
 tone_palette <- function(mode = c("mono", "multi"), mono = "steel_teal", multi = "sunset", n = 5,
                          L_range = c(18, 58), hue_shift = -8, chroma_floor = 0.35) {
   mode <- match.arg(mode)
   if (mode == "mono") {
-    base <- if (mono %in% names(MONO_COLOURS)) MONO_COLOURS[[mono]] else mono
+    base <- resolve_mono(mono)
     lch  <- decode_colour(base, to = "lch")[1, ]
     f    <- seq(0, 1, length.out = n)
     L    <- L_range[1] + f*diff(L_range)
@@ -122,17 +125,13 @@ tone_palette <- function(mode = c("mono", "multi"), mono = "steel_teal", multi =
     h    <- (lch[3] + hue_shift*(1 - f)) %% 360
     return(encode_colour(cbind(L, C, h), from = "lch"))
   }
-  if (!multi %in% names(MULTI_PALETTES))
-    stop("multi must be one of: ", paste(names(MULTI_PALETTES), collapse = ", "), call. = FALSE)
-  cols <- MULTI_PALETTES[[multi]]
+  cols <- resolve_multi(multi)
   cols <- cols[order(decode_colour(cols, to = "lab")[, 1])]
   grDevices::colorRampPalette(cols, space = "Lab")(n)
 }
 
 # palette label used in file names
-tone_id <- function(P) {
-  if (P$palette_mode == "mono") paste0("mono-", sub("#", "", P$mono, fixed = TRUE)) else P$multi
-}
+tone_id <- function(P) style_id(P, "multi")
 
 #' List palette names by style
 #' @return A named list of character vectors.
@@ -144,7 +143,8 @@ list_palettes <- function() {
        silk     = names(SILK_PALETTES),
        liquid   = names(LIQUID_PALETTES),
        mono     = names(MONO_COLOURS),
-       multi    = names(MULTI_PALETTES))
+       multi    = names(MULTI_PALETTES),
+       registered = names(registered_palettes()))
 }
 
 #' Show colours as labelled swatches

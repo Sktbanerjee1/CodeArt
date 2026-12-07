@@ -1,3 +1,19 @@
+# codeart (development version)
+
+## Your own colours in every style
+
+* Every style now has a mono and a multi colour mode, and accepts your own colours: a vector of
+  two or more colours wherever a multi palette goes (`multi = c(...)`, or `palette = c(...)` for
+  pin-field and silk), and any single colour as `mono` (hex code or R colour name).
+* Pin-field and silk gain `palette_mode`, `mono`, `n_tones`, `mono_L`, `mono_hue_shift`; pin-field
+  gets `bg`, `valley`, `tip` and silk gets `bg`, with matching colours picked automatically for
+  your own palettes. The built-in presets are unchanged.
+* `custom_palette()` checks colours and names a palette for file names; `register_palette()`,
+  `registered_palettes()` and `unregister_palette()` make a palette usable by name in any style
+  and in `render_variants()`. Unnamed palettes get a stable `custom-xxxxxx` label.
+* `render_variants()` accepts a list of palettes, e.g. `multi = list(c(...), "sunset")`.
+* Clear messages for misspelled colours in every style.
+
 # codeart 0.2.0
 
 Three new styles, twelve new palettes and refreshed documentation. The package now has

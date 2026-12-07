@@ -23,7 +23,9 @@ to override it; unknown names are an error.
 Main settings:
 \itemize{
 \item \code{palette_mode}: "multi" (palette \code{multi}: a name from \link{LIQUID_PALETTES}
-or \link{MULTI_PALETTES}) or "mono" (shades of \code{mono}, light and dark).
+or \link{MULTI_PALETTES}, a registered palette, or your own colours, looped in
+the order given; see \code{\link[=custom_palette]{custom_palette()}}) or "mono" (shades of \code{mono}, any
+colour, light and dark).
 \code{n_tones}, \code{mono_L}, \code{mono_hue_shift}: number and lightness of the mono
 shades, see \code{\link[=tone_palette]{tone_palette()}}.
 \item \code{scale}: size of the shapes (higher = smaller, busier shapes).

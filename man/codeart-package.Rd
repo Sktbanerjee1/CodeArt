@@ -25,6 +25,8 @@ Eight rendering styles, each with a parameter constructor and a renderer:
 Shared building blocks: \code{\link[=watermark_params]{watermark_params()}}, \code{\link[=set_watermark]{set_watermark()}}, \code{\link[=tone_palette]{tone_palette()}},
 \code{\link[=list_palettes]{list_palettes()}}, \code{\link[=preview_colours]{preview_colours()}} and \code{\link[=render_variants]{render_variants()}}.
 
+Every style accepts your own colours: see \code{\link[=custom_palette]{custom_palette()}}.
+
 Every image carries a small "CodeArt" watermark with the project address
 (https://github.com/Sktbanerjee1/CodeArt). Render without it with
 \code{clean = TRUE}, or switch it off for the whole session with

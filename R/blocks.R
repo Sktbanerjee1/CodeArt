@@ -201,8 +201,7 @@ check_blocks <- function(P) {
 
 blocks_palette <- function(P) {
   n <- P$n_tones
-  if (is.null(n)) n <- if (P$palette_mode == "multi" && P$multi %in% names(MULTI_PALETTES))
-    length(MULTI_PALETTES[[P$multi]]) else 5
+  if (is.null(n)) n <- if (P$palette_mode == "multi") length(resolve_multi(P$multi)) else 5
   tone_palette(P$palette_mode, P$mono, P$multi, n, L_range = P$mono_L,
                hue_shift = P$mono_hue_shift, chroma_floor = 0.35)
 }

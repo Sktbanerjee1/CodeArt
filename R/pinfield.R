@@ -5,7 +5,15 @@
 #' names are an error.
 #'
 #' Main settings (see the source for the full list):
-#' * `palette`: a name from [PINFIELD_PALETTES].
+#' * `palette_mode`: "multi" (default; colours from `palette`) or "mono"
+#'   (shades of `mono`, from deep to light, with the lightest in the glowing core).
+#' * `palette`: a name from [PINFIELD_PALETTES] or [MULTI_PALETTES], a palette
+#'   from [register_palette()], or your own colours from edge to core
+#'   (`palette = c("#1B1F3B", "#5B6CFF", "#FF9F6E")`, see [custom_palette()]).
+#' * `mono`, `n_tones`, `mono_L`, `mono_hue_shift`: mono base colour (any
+#'   colour) and its shades, see [tone_palette()].
+#' * `bg`, `valley`, `tip`: background, valley floor and pin-tip colours;
+#'   `NULL` keeps the preset's colours, or picks matching ones for other palettes.
 #' * `nx`, `ny`: pins across / in depth (more = finer, slower).
 #' * `sea`: share of dark valley floor; `gamma`: peak sharpness;
 #'   `spike`: needle jitter; `ridge_mix`: crystalline crests; `warp`: organic bending.
@@ -18,11 +26,15 @@
 #' @return A named list of settings.
 #' @examples
 #' pinfield_params(palette = "aurora", seed = 7)
+#' pinfield_params(palette = c("#1B1F3B", "#5B6CFF", "#FF9F6E", "#FFE3B3"))
+#' pinfield_params(palette_mode = "mono", mono = "tomato")
 #' @export
 pinfield_params <- function(...) {
   defaults <- c(
     list(
-      palette = "chromatic",
+      palette_mode = "multi", palette = "chromatic",
+      mono = "violet", n_tones = 7, mono_L = c(22, 92), mono_hue_shift = -12,
+      bg = NULL, valley = NULL, tip = NULL,
       nx = 300, ny = 300, n_seg = 4,
       freq = 2.4, warp = 0.45, hue_freq = 1.1, core_bias = 0.9,
       sea = 0.40, gamma = 1.4, ridge_mix = 0.55, spike = 0.9,
@@ -48,13 +60,12 @@ pinfield_params <- function(...) {
 #' @export
 render_pinfield <- function(params = pinfield_params(), clean = FALSE) {
   P <- apply_clean(params, clean)
-  if (!P$palette %in% names(PINFIELD_PALETTES))
-    stop("palette must be one of: ", paste(names(PINFIELD_PALETTES), collapse = ", "), call. = FALSE)
-  pal_ramp  <- PINFIELD_PALETTES[[P$palette]]$ramp
-  pal_fixed <- PINFIELD_PALETTES[[P$palette]]$fixed
+  pal       <- pinfield_palette(P)
+  pal_ramp  <- pal$ramp
+  pal_fixed <- pal$fixed
   H    <- P$W / parse_aspect(P$aspect)
   ny   <- pinfield_rows(P, H)
-  path <- output_path(P, "chromatic_pinfield", P$palette, clean)
+  path <- output_path(P, "chromatic_pinfield", style_id(P, "palette"), clean)
   set.seed(P$seed)
 
   # ---- grid + noise fields (scaled by nx: same terrain scale at every aspect) ----
@@ -135,7 +146,7 @@ render_pinfield <- function(params = pinfield_params(), clean = FALSE) {
                      col = col, lwd = 0.78*s[pin]*(P$W/diff(xlim))*96, lend = "butt")
   draw_watermark(P$watermark, xlim, ylim, H)
 
-  report(path, P$palette, P$W, H, P$dpi, sprintf("%d rows", ny))
+  report(path, style_id(P, "palette"), P$W, H, P$dpi, sprintf("%d rows", ny))
   invisible(path)
 }
 
@@ -148,4 +159,32 @@ pinfield_rows <- function(P, H) {
     if (ny*P$row_gap*far_s >= top*1.02) return(ny)
     ny <- ceiling(ny*1.1)
   }
+}
+
+# colour ramp (edge -> core) and fixed colours (bg, valley, tip) for a render
+pinfield_palette <- function(P) {
+  check_palette_mode(P$palette_mode)
+  p <- P$palette
+  if (P$palette_mode == "multi" && is.character(p) && length(p) == 1 && p %in% names(PINFIELD_PALETTES)) {
+    ramp  <- PINFIELD_PALETTES[[p]]$ramp
+    fixed <- PINFIELD_PALETTES[[p]]$fixed
+  } else {
+    ramp <- if (P$palette_mode == "mono") {
+      tone_palette("mono", P$mono, n = P$n_tones, L_range = P$mono_L, hue_shift = P$mono_hue_shift)
+    } else resolve_multi(p, what = "palette", also = names(PINFIELD_PALETTES))
+    fixed <- pinfield_auto_fixed(ramp)
+  }
+  for (k in c("bg", "valley", "tip"))
+    if (!is.null(P[[k]])) fixed[k] <- check_colours(P[[k]], min_n = 1, what = k)
+  list(ramp = unname(ramp), fixed = fixed)
+}
+
+# dark background and valley tinted like the ramp's middle; near-white tips
+pinfield_auto_fixed <- function(ramp) {
+  lch  <- unname(decode_colour(unname(ramp), to = "lch"))
+  mid  <- lch[ceiling(nrow(lch)/2), ]; last <- lch[nrow(lch), ]
+  enc  <- function(L, C, h) unname(encode_colour(matrix(c(L, C, h), nrow = 1), from = "lch"))
+  out  <- c(enc(7, min(6, mid[2]), mid[3]), enc(24, min(8, mid[2]), mid[3]), enc(97, min(5, last[2]), last[3]))
+  names(out) <- c("bg", "valley", "tip")
+  out
 }

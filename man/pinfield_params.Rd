@@ -20,7 +20,15 @@ names are an error.
 \details{
 Main settings (see the source for the full list):
 \itemize{
-\item \code{palette}: a name from \link{PINFIELD_PALETTES}.
+\item \code{palette_mode}: "multi" (default; colours from \code{palette}) or "mono"
+(shades of \code{mono}, from deep to light, with the lightest in the glowing core).
+\item \code{palette}: a name from \link{PINFIELD_PALETTES} or \link{MULTI_PALETTES}, a palette
+from \code{\link[=register_palette]{register_palette()}}, or your own colours from edge to core
+(\code{palette = c("#1B1F3B", "#5B6CFF", "#FF9F6E")}, see \code{\link[=custom_palette]{custom_palette()}}).
+\item \code{mono}, \code{n_tones}, \code{mono_L}, \code{mono_hue_shift}: mono base colour (any
+colour) and its shades, see \code{\link[=tone_palette]{tone_palette()}}.
+\item \code{bg}, \code{valley}, \code{tip}: background, valley floor and pin-tip colours;
+\code{NULL} keeps the preset's colours, or picks matching ones for other palettes.
 \item \code{nx}, \code{ny}: pins across / in depth (more = finer, slower).
 \item \code{sea}: share of dark valley floor; \code{gamma}: peak sharpness;
 \code{spike}: needle jitter; \code{ridge_mix}: crystalline crests; \code{warp}: organic bending.
@@ -32,4 +40,6 @@ Main settings (see the source for the full list):
 }
 \examples{
 pinfield_params(palette = "aurora", seed = 7)
+pinfield_params(palette = c("#1B1F3B", "#5B6CFF", "#FF9F6E", "#FFE3B3"))
+pinfield_params(palette_mode = "mono", mono = "tomato")
 }
