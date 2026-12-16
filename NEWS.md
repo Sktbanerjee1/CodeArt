@@ -1,4 +1,6 @@
-# codeart (development version)
+# codeart 0.3.0
+
+Your own colours in every style: custom multi palettes and any mono colour, in all eight styles.
 
 ## Your own colours in every style
 
