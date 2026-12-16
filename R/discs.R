@@ -164,8 +164,7 @@ check_discs <- function(P) {
 # palette: mono shades plus the paper colour, or a multi palette
 discs_palette <- function(P) {
   n <- P$n_tones
-  if (is.null(n)) n <- if (P$palette_mode == "multi" && P$multi %in% names(MULTI_PALETTES))
-    length(MULTI_PALETTES[[P$multi]]) else 4
+  if (is.null(n)) n <- if (P$palette_mode == "multi") length(resolve_multi(P$multi)) else 4
   white <- P$mono_white
   if (P$palette_mode == "mono" && length(white) == 1 && !is.na(white)) {
     shades <- tone_palette("mono", P$mono, P$multi, max(1, n - 1), L_range = P$mono_L,

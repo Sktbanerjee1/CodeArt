@@ -7,12 +7,12 @@
 render_variants(render_fun, params, ..., clean = FALSE)
 }
 \arguments{
-\item{render_fun}{One of \code{\link[=render_pinfield]{render_pinfield()}}, \code{\link[=render_silk]{render_silk()}},
-\code{\link[=render_shards]{render_shards()}}, \code{\link[=render_cubes]{render_cubes()}}, \code{\link[=render_wires]{render_wires()}}.}
+\item{render_fun}{Any \verb{render_*()} function, e.g. \code{\link[=render_silk]{render_silk()}} or \code{\link[=render_discs]{render_discs()}}.}
 
 \item{params}{Base settings from the matching \verb{*_params()} function.}
 
-\item{...}{Named vectors of values to vary, e.g. \code{palette = names(SILK_PALETTES)}.}
+\item{...}{Named vectors of values to vary, e.g. \code{palette = names(SILK_PALETTES)}.
+To vary your own colours, give a list: \code{multi = list(c("#0B3954", "#FF5A5F"), "sunset")}.}
 
 \item{clean}{\code{TRUE} to render without watermark.}
 }

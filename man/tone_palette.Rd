@@ -17,9 +17,10 @@ tone_palette(
 \arguments{
 \item{mode}{"mono" or "multi".}
 
-\item{mono}{A name from \link{MONO_COLOURS} or any hex colour.}
+\item{mono}{A name from \link{MONO_COLOURS}, or any colour (hex code or R colour name).}
 
-\item{multi}{A name from \link{MULTI_PALETTES}.}
+\item{multi}{A name from \link{MULTI_PALETTES}, a palette from \code{\link[=register_palette]{register_palette()}},
+or a vector of two or more colours (see \code{\link[=custom_palette]{custom_palette()}}).}
 
 \item{n}{Number of tones.}
 
@@ -41,4 +42,6 @@ sorts a palette dark -> light and interpolates it in Lab to \code{n} colours.
 \examples{
 tone_palette("mono", "cobalt", n = 6)
 tone_palette("multi", multi = "tropical", n = 5)
+tone_palette("multi", multi = c("#0B3954", "#087E8B", "#FF5A5F"), n = 6)
+tone_palette("mono", "tomato", n = 4)
 }

@@ -21,7 +21,7 @@ so you can explore freely and come back to a favourite later.
 2. [Getting started (first-time setup)](#getting-started)
 3. [Your first artwork](#your-first-artwork)
 4. [How a recipe works](#how-a-recipe-works)
-5. [Colours and palettes](#colours-and-palettes)
+5. [Colours and palettes](#colours-and-palettes) (including [your own colours](#your-own-colours))
 6. [Size, shape and resolution](#size-shape-and-resolution)
 7. [Signing your work (watermark)](#signing-your-work)
 8. [Exploring: seeds, drafts and batches](#exploring-seeds-drafts-and-batches)
@@ -182,44 +182,104 @@ str(silk_params())     # a quick list
 
 ## Colours and palettes
 
-Every style comes with ready-made colour schemes. **Pin-field** and **Silk flow** use named
-palettes. **Crystal shards**, **Iso cubes**, **Wire flow**, **Split discs**, **Floating blocks** and
-**Liquid neon** have two colour modes (Liquid neon also has its own looping neon palettes):
+Every style comes with ready-made colour schemes, and **every style accepts your own colours**.
+All eight styles have two colour modes:
 
 | Mode | What you get | How to choose |
 |---|---|---|
-| **Mono** | Shades of a single colour, from deep shadow to light | `palette_mode = "mono", mono = "cobalt"`, or **any colour as a hex code**, e.g. `mono = "#E0457B"` |
-| **Multi** | A hand-picked set of several colours | `palette_mode = "multi", multi = "tropical"` |
+| **Mono** | Shades of a single colour, from deep shadow to light | `palette_mode = "mono", mono = "cobalt"`, or **any colour**: a hex code like `mono = "#E0457B"` or an R colour name like `mono = "tomato"` |
+| **Multi** | A set of several colours | a palette name, e.g. `multi = "tropical"`, or **your own colours**: `multi = c("#0B3954", "#087E8B", "#FF5A5F")` |
 
-Mono presets (shards, cubes, wires, discs, blocks): `steel_teal` · `teal` · `emerald` · `cobalt` · `violet` · `crimson` · `amber` · `rose` · `slate` · `silver`
+Pin-field and Silk flow call their multi setting `palette` (`palette = "aurora"` or
+`palette = c(...)`) and keep their own named palettes; Liquid neon adds its looping neon palettes.
+Multi is the default for pin-field, silk, discs, blocks and liquid; mono for shards, cubes and wires.
 
-Multi palettes (shards, cubes, wires, discs, blocks): `jade_night` · `tropical` · `sunset` · `ocean` · `forest` · `ember` · `berry` · `desert` · `neon` · `slate_accent` · `sorbet` · `bauhaus` · `pastel` · `cherry_frost`
+Mono presets (any style): `steel_teal` · `teal` · `emerald` · `cobalt` · `violet` · `crimson` · `amber` · `rose` · `slate` · `silver`
+
+Multi palettes (any style): `jade_night` · `tropical` · `sunset` · `ocean` · `forest` · `ember` · `berry` · `desert` · `neon` · `slate_accent` · `sorbet` · `bauhaus` · `pastel` · `cherry_frost`
 
 `sorbet`, `bauhaus` and `pastel` are light, paper-like palettes made for Split discs; `cherry_frost`
 (reds, pinks and steel blues) was made for Floating blocks. All of them work in the other styles too.
+
+### Your own colours
+
+Use any colours you like, in any style. Colours can be hex codes (`"#RRGGBB"`, from any colour
+picker) or R colour names (run `colors()` to see them all).
+
+```r
+# multi: two or more colours
+render_cubes(cubes_params(palette_mode = "multi", multi = c("#0B3954", "#087E8B", "#BFD7EA", "#FF5A5F")))
+render_silk(silk_params(palette = c("#3B2BD9", "#E0286E", "#FFC46B")))
+
+# mono: one colour, the style makes the shades
+render_discs(discs_params(palette_mode = "mono", mono = "tomato"))
+render_pinfield(pinfield_params(palette_mode = "mono", mono = "#2EC4B6"))
+```
+
+**Give it a name.** `custom_palette()` checks the colours and names the palette, so files are
+called `..._beach_...` instead of `..._custom-3fa91c_...`:
+
+```r
+beach <- custom_palette(c("#0B3954", "#087E8B", "#BFD7EA", "#FF5A5F"), name = "beach")
+preview_colours(beach)                                   # see it first
+render_liquid(liquid_params(multi = beach))
+```
+
+**Use it everywhere by name.** `register_palette()` keeps a palette for the session, so its name
+works like a built-in one, including in batches:
+
+```r
+register_palette("beach", c("#0B3954", "#087E8B", "#BFD7EA", "#FF5A5F"))
+render_blocks(blocks_params(multi = "beach"))
+render_variants(render_discs, discs_params(), multi = c("beach", "sorbet", "pastel"))
+```
+
+Or try several of your own palettes at once by giving a list:
+
+```r
+render_variants(render_shards, shards_params(palette_mode = "multi"),
+                multi = list(c("#264653", "#2A9D8F", "#E9C46A"), c("#22223B", "#9A8C98", "#F2E9E4")))
+```
+
+How each style uses your colours:
+
+| Style | Your colours are used… |
+|---|---|
+| Pin-field | in the order given, from the edges to the glowing core; background, valley floor and pin tips are picked to match (or set `bg`, `valley`, `tip`) |
+| Silk flow | in the order given along the ribbons; the background is a deep tint of the first colour (or set `bg`) |
+| Shards, cubes, wires, discs, blocks | sorted from dark to light for shading; `n_tones` blends more or fewer steps |
+| Liquid neon | in the order given, looping back to the first colour |
 
 ### Pin-field
 
 <img src="man/figures/palettes_pinfield.jpg" width="100%" alt="Pin-field colour variations"/>
 
-Three palettes, from cool edges to a warm core.
+Three palettes, from cool edges to a warm core. Any multi palette, your own colours (listed from
+edge to core) or shades of one colour work too; the background, valley floor and pin tips are
+matched automatically.
 
 Palettes: `chromatic` · `aurora` · `ember`
 
 ```r
 render_pinfield(pinfield_params(palette = "aurora"))
+render_pinfield(pinfield_params(palette = c("#1B1F3B", "#5B6CFF", "#FF9F6E", "#FFE3B3")))
+render_pinfield(pinfield_params(palette_mode = "mono", mono = "tomato"))
 ```
 
 ### Silk flow
 
 <img src="man/figures/palettes_silk.jpg" width="100%" alt="Silk flow colour variations"/>
 
-Ten palettes, each with its own deep background tone.
+Ten palettes, each with its own deep background tone. Any multi palette, your own colours (in
+the order the ribbons should run through them) or shades of one colour work too, on a deep tint
+of the first colour.
 
 Palettes: `nebula` · `aurora` · `sunset` · `ocean` · `ember` · `orchid` · `citrus` · `rose_gold` · `neon` · `graphite`
 
 ```r
 render_silk(silk_params(palette = "citrus"))
+render_silk(silk_params(palette = c("#3B2BD9", "#E0286E", "#FFC46B")))
+render_silk(silk_params(palette_mode = "mono", mono = "#2EC4B6"))
 ```
 
 ### Crystal shards
@@ -321,6 +381,7 @@ render_shards(shards_params(mono = "violet", n_tones = 4))
 list_palettes()                                    # all palette names, by style
 preview_colours(SILK_PALETTES$sunset$ramp)         # show a silk palette as swatches
 preview_colours(tone_palette("mono", "#E0457B", n = 6))   # the shades of your own colour
+preview_colours(c("#0B3954", "#087E8B", "#FF5A5F"))      # your own multi colours
 ```
 
 ---
@@ -444,6 +505,10 @@ render_silk(draft)
 name, so nothing is overwritten:
 
 ```r
+# your own palettes side by side (a list), next to a built-in one
+render_variants(render_cubes, cubes_params(palette_mode = "multi", out_dir = "my-art"),
+                multi = list(c("#264653", "#2A9D8F", "#E9C46A"), "sunset"))
+
 # every silk palette
 render_variants(render_silk, silk_params(out_dir = "my-art"), palette = names(SILK_PALETTES))
 
@@ -475,7 +540,9 @@ Each table lists the settings that change the look the most. Try one change at a
 
 | Setting | What it changes | Default | Try |
 |---|---|---|---|
-| `palette` | Colour scheme | `"chromatic"` | `"aurora"`, `"ember"` |
+| `palette` | Colour scheme, or your own colours | `"chromatic"` | `"aurora"`, `"ember"`, `c("#1B1F3B", "#5B6CFF", "#FF9F6E")` |
+| `palette_mode`, `mono` | Shades of one colour instead | `"multi"`, `"violet"` | `palette_mode = "mono", mono = "tomato"` |
+| `bg`, `valley`, `tip` | Background, valley floor and pin tips (`NULL` = matching) | `NULL` | `bg = "#050505"` |
 | `sea` | How much dark "valley floor" shows | `0.40` | `0.25` (more land), `0.5` (islands) |
 | `spike` | Tall needle-like pins | `0.9` | `0.3` (calm), `1.5` (spiky) |
 | `ridge_mix` | Crystalline texture on the crests | `0.55` | `0.2` (smooth), `0.8` |
@@ -490,7 +557,9 @@ Each table lists the settings that change the look the most. Try one change at a
 
 | Setting | What it changes | Default | Try |
 |---|---|---|---|
-| `palette` | Colour scheme | `"nebula"` | any of the 10 |
+| `palette` | Colour scheme, or your own colours | `"nebula"` | any of the 10, `c("#3B2BD9", "#E0286E", "#FFC46B")` |
+| `palette_mode`, `mono` | Shades of one colour instead | `"multi"`, `"rose"` | `palette_mode = "mono", mono = "#2EC4B6"` |
+| `bg` | Background colour (`NULL` = preset or deep tint) | `NULL` | `"#0A0A12"` |
 | `n_sheets` | Number of ribbons | `4` | `3` (minimal), `6` (busy) |
 | `flow_angle` | Main direction of the folds (in radians; 0 = horizontal) | `-0.35` | `0`, `0.6` |
 | `amp` | How wavy the ribbons are | `0.16` | `0.08`, `0.25` |
@@ -626,7 +695,8 @@ Each table lists the settings that change the look the most. Try one change at a
 |---|---|
 | `could not find function "render_silk"` | Run `library(codeart)` first. |
 | `unknown parameter(s): ...` | A setting name is misspelled; the message lists the valid names. |
-| `palette must be one of: ...` | The palette name is not in the list; check spelling (`rose_gold`, not `rose gold`). |
+| `palette must be one of: ...` / `multi must be one of: ...` | The palette name is not in the list; check spelling (`rose_gold`, not `rose gold`), or give your own colours. |
+| `...: not a colour: "..."` | One of your colours is misspelled; use a hex code like `"#E0457B"` or a name from `colors()`. |
 | `aspect must look like "16:9"` | Write the shape with a colon and quotes: `aspect = "4:5"`. |
 | `cannot allocate vector of size ...` | Not enough memory: lower `compute_px` (silk, cubes, discs, blocks, liquid) or `nx`/`ny` (pin-field). |
 | It takes very long | Use draft settings (`W = 6, dpi = 100`, lower `compute_px`) while exploring. |
@@ -649,6 +719,8 @@ Each table lists the settings that change the look the most. Try one change at a
 | **Palette** | A set of colours used together. |
 | **Hex code** | A colour written as `#RRGGBB`, e.g. `#E0457B`; any colour picker shows it. |
 | **Mono / multi** | Shades of one colour / several different colours. |
+| **R colour name** | A colour R knows by name, e.g. `"tomato"` or `"steelblue"`; `colors()` lists all 657. |
+| **Registered palette** | Your own colours saved under a name with `register_palette()`, usable in any style for the session. |
 | **Render** | Calculating the image and saving it as a file. |
 | **Clean** | The same image without the watermark (`clean = TRUE`). |
 
@@ -666,6 +738,7 @@ R/
   canvas.R            ragg device setup, render report
   watermark.R         watermark_params(), set_watermark(), drawing
   palettes.R          palette presets, tone_palette(), list/preview helpers
+  custom_palettes.R   your own colours: custom_palette(), register_palette(), checks and file labels
   pinfield.R          pinfield_params(), render_pinfield()
   silk.R              silk_params(), render_silk()
   shards.R            shards_params(), render_shards()

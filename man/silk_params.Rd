@@ -20,7 +20,16 @@ Pass any setting to override it; unknown names are an error.
 \details{
 Main settings:
 \itemize{
-\item \code{palette}: a name from \link{SILK_PALETTES}.
+\item \code{palette_mode}: "multi" (default; colours from \code{palette}) or "mono"
+(shades of \code{mono}).
+\item \code{palette}: a name from \link{SILK_PALETTES} or \link{MULTI_PALETTES}, a palette from
+\code{\link[=register_palette]{register_palette()}}, or your own colours in the order the ribbons should
+run through them (\code{palette = c("#3B2BD9", "#E0286E", "#FFC46B")}, see
+\code{\link[=custom_palette]{custom_palette()}}).
+\item \code{mono}, \code{n_tones}, \code{mono_L}, \code{mono_hue_shift}: mono base colour (any
+colour) and its shades, see \code{\link[=tone_palette]{tone_palette()}}.
+\item \code{bg}: background colour; \code{NULL} keeps the preset's, or picks a deep tint
+of the palette for other colours.
 \item \code{n_sheets}, \code{flow_angle}, \code{angle_jitter}, \code{amp}, \code{wave_freq}: number,
 direction and waviness of the ribbons; \code{warp}, \code{warp_freq}: organic bending.
 \item \code{width}, \code{edge}, \code{opacity}: fade length, edge softness (each ribbon gets
@@ -33,4 +42,6 @@ direction and waviness of the ribbons; \code{warp}, \code{warp_freq}: organic be
 }
 \examples{
 silk_params(palette = "ocean", n_sheets = 5)
+silk_params(palette = c("#3B2BD9", "#E0286E", "#FFC46B"))
+silk_params(palette_mode = "mono", mono = "#2EC4B6")
 }

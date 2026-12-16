@@ -8,7 +8,9 @@
 #'
 #' Main settings:
 #' * `palette_mode`: "multi" (palette `multi`: a name from [LIQUID_PALETTES]
-#'   or [MULTI_PALETTES]) or "mono" (shades of `mono`, light and dark).
+#'   or [MULTI_PALETTES], a registered palette, or your own colours, looped in
+#'   the order given; see [custom_palette()]) or "mono" (shades of `mono`, any
+#'   colour, light and dark).
 #'   `n_tones`, `mono_L`, `mono_hue_shift`: number and lightness of the mono
 #'   shades, see [tone_palette()].
 #' * `scale`: size of the shapes (higher = smaller, busier shapes).
@@ -129,10 +131,12 @@ check_liquid <- function(P) {
     bad <- c(bad, "octaves must be a whole number from 1 to 8")
   if (!(num1(P$n_tones) && P$n_tones >= 2))          bad <- c(bad, "n_tones must be at least 2")
   if (!(num1(P$compute_px) && P$compute_px >= 16))   bad <- c(bad, "compute_px must be at least 16")
-  if (P$palette_mode == "multi" && !(P$multi %in% c(names(LIQUID_PALETTES), names(MULTI_PALETTES))))
-    bad <- c(bad, paste0("multi must be one of: ",
-                         paste(c(names(LIQUID_PALETTES), names(MULTI_PALETTES)), collapse = ", ")))
-  if (!P$palette_mode %in% c("mono", "multi"))      bad <- c(bad, "palette_mode must be \"mono\" or \"multi\"")
+  if (!(is.character(P$palette_mode) && length(P$palette_mode) == 1 && P$palette_mode %in% c("mono", "multi"))) {
+    bad <- c(bad, "palette_mode must be \"mono\" or \"multi\"")
+  } else {
+    msg <- tryCatch({ liquid_colours(P); NULL }, error = function(e) conditionMessage(e))
+    if (!is.null(msg)) bad <- c(bad, msg)
+  }
   if (length(bad)) stop("render_liquid(): ", paste(bad, collapse = "; "), call. = FALSE)
   invisible(TRUE)
 }
@@ -144,9 +148,13 @@ liquid_colours <- function(P) {
                        hue_shift = P$mono_hue_shift, chroma_floor = 0.35)
     return(c(sh, rev(sh)[-c(1, length(sh))]))    # dark -> light -> dark, no repeats
   }
-  if (P$multi %in% names(LIQUID_PALETTES)) return(LIQUID_PALETTES[[P$multi]])
-  cols <- MULTI_PALETTES[[P$multi]]               # not made to loop: mirror it
-  c(cols, rev(cols)[-c(1, length(cols))])
+  m <- P$multi
+  if (is.character(m) && length(m) == 1 && m %in% names(LIQUID_PALETTES)) return(LIQUID_PALETTES[[m]])
+  if (is.character(m) && length(m) == 1 && m %in% names(MULTI_PALETTES)) {
+    cols <- MULTI_PALETTES[[m]]                   # not made to loop: mirror it
+    return(c(cols, rev(cols)[-c(1, length(cols))]))
+  }
+  resolve_multi(m, also = names(LIQUID_PALETTES)) # your own colours: looped in the order given
 }
 
 # cyclic colour ramp (last colour blends back into the first), linear RGB

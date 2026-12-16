@@ -5,7 +5,16 @@
 #' Pass any setting to override it; unknown names are an error.
 #'
 #' Main settings:
-#' * `palette`: a name from [SILK_PALETTES].
+#' * `palette_mode`: "multi" (default; colours from `palette`) or "mono"
+#'   (shades of `mono`).
+#' * `palette`: a name from [SILK_PALETTES] or [MULTI_PALETTES], a palette from
+#'   [register_palette()], or your own colours in the order the ribbons should
+#'   run through them (`palette = c("#3B2BD9", "#E0286E", "#FFC46B")`, see
+#'   [custom_palette()]).
+#' * `mono`, `n_tones`, `mono_L`, `mono_hue_shift`: mono base colour (any
+#'   colour) and its shades, see [tone_palette()].
+#' * `bg`: background colour; `NULL` keeps the preset's, or picks a deep tint
+#'   of the palette for other colours.
 #' * `n_sheets`, `flow_angle`, `angle_jitter`, `amp`, `wave_freq`: number,
 #'   direction and waviness of the ribbons; `warp`, `warp_freq`: organic bending.
 #' * `width`, `edge`, `opacity`: fade length, edge softness (each ribbon gets
@@ -19,11 +28,14 @@
 #' @return A named list of settings.
 #' @examples
 #' silk_params(palette = "ocean", n_sheets = 5)
+#' silk_params(palette = c("#3B2BD9", "#E0286E", "#FFC46B"))
+#' silk_params(palette_mode = "mono", mono = "#2EC4B6")
 #' @export
 silk_params <- function(...) {
   defaults <- c(
     list(
-      palette = "nebula",
+      palette_mode = "multi", palette = "nebula",
+      mono = "rose", n_tones = 5, mono_L = c(28, 88), mono_hue_shift = -10, bg = NULL,
       compute_px = 2000,
       n_sheets = 4, flow_angle = -0.35, angle_jitter = 0.35,
       amp = 0.16, wave_freq = c(0.20, 0.55),
@@ -51,11 +63,9 @@ silk_params <- function(...) {
 #' @export
 render_silk <- function(params = silk_params(), clean = FALSE) {
   P <- apply_clean(params, clean)
-  if (!P$palette %in% names(SILK_PALETTES))
-    stop("palette must be one of: ", paste(names(SILK_PALETTES), collapse = ", "), call. = FALSE)
-  pal  <- SILK_PALETTES[[P$palette]]
+  pal  <- silk_palette(P)
   A    <- parse_aspect(P$aspect); H <- P$W / A
-  path <- output_path(P, "silk_flow", P$palette, clean)
+  path <- output_path(P, "silk_flow", style_id(P, "palette"), clean)
   set.seed(P$seed)
   S <- silk_sheets(P)
 
@@ -129,7 +139,7 @@ render_silk <- function(params = silk_params(), clean = FALSE) {
   graphics::rasterImage(img, 0, 0, A, 1, interpolate = TRUE)
   draw_watermark(P$watermark, c(0, A), c(0, 1), H)
 
-  report(path, P$palette, P$W, H, P$dpi, sprintf("compute %d x %d", w, h))
+  report(path, style_id(P, "palette"), P$W, H, P$dpi, sprintf("compute %d x %d", w, h))
   invisible(path)
 }
 
@@ -148,4 +158,21 @@ silk_sheets <- function(P) {
     t0    = sort(stats::runif(K, 0, 1 - P$hue_span)),  # upper ribbons take warmer parts of the ramp
     dir   = sample(c(-1, 1), K, replace = TRUE)
   )
+}
+
+# ribbon colour ramp and background for a render
+silk_palette <- function(P) {
+  check_palette_mode(P$palette_mode)
+  p <- P$palette
+  if (P$palette_mode == "multi" && is.character(p) && length(p) == 1 && p %in% names(SILK_PALETTES)) {
+    ramp <- SILK_PALETTES[[p]]$ramp; bg <- SILK_PALETTES[[p]]$bg
+  } else {
+    ramp <- if (P$palette_mode == "mono") {
+      tone_palette("mono", P$mono, n = P$n_tones, L_range = P$mono_L, hue_shift = P$mono_hue_shift)
+    } else resolve_multi(p, what = "palette", also = names(SILK_PALETTES))
+    l  <- unname(decode_colour(unname(ramp[1]), to = "lch")[1, ])
+    bg <- unname(encode_colour(matrix(c(5, min(14, 0.35*l[2]), l[3]), nrow = 1), from = "lch"))   # deep tint of the first colour
+  }
+  if (!is.null(P$bg)) bg <- check_colours(P$bg, min_n = 1, what = "bg")
+  list(ramp = unname(ramp), bg = bg)
 }
