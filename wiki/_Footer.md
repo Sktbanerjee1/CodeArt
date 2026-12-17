@@ -1,0 +1,1 @@
+[codeart on GitHub](https://github.com/Sktbanerjee1/CodeArt) · [Report an issue](https://github.com/Sktbanerjee1/CodeArt/issues) · [Releases](https://github.com/Sktbanerjee1/CodeArt/releases) · MIT License
